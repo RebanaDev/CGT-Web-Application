@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="96" fill="#0f172a"/>
+  <g transform="translate(256,256)">
+    <rect x="-130" y="-100" width="260" height="140" rx="30" fill="#22c55e"/>
+    <rect x="-130" y="40" width="260" height="60" rx="30" fill="#16a34a"/>
+    <text x="0" y="20" text-anchor="middle" font-family="Segoe UI, Ubuntu, Arial" font-size="70" fill="#ffffff" font-weight="bold">CG</text>
+    <circle cx="-80" cy="-20" r="18" fill="#ffffff" opacity="0.9"/>
+    <circle cx="80" cy="-20" r="18" fill="#ffffff" opacity="0.9"/>
+  </g>
+</svg>

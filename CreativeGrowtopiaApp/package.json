@@ -1,0 +1,70 @@
+{
+  "name": "creativegrowtopia-app",
+  "version": "1.0.0",
+  "description": "Creative Growtopia Web App Wrapper for PC, Android, and iOS",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "setup": "npm install",
+    "build-windows": "electron-builder --win",
+    "build-mac": "electron-builder --mac",
+    "build-linux": "electron-builder --linux",
+    "build-all-desktop": "electron-builder --win --mac --linux",
+    "build-android-setup": "node node_modules/@capacitor/android/capacitor add android",
+    "build-android": "npm run build-android-setup && node node_modules/@capacitor/core/capacitor sync android && node node_modules/@capacitor/core/capacitor open android",
+    "build-ios-setup": "node node_modules/@capacitor/ios/capacitor add ios",
+    "build-ios": "npm run build-ios-setup && node node_modules/@capacitor/core/capacitor sync ios && node node_modules/@capacitor/core/capacitor open ios"
+  },
+  "build": {
+    "appId": "com.creativeps.growtopia",
+    "productName": "Creative Growtopia",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "package.json",
+      "public/**/*",
+      "assets/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "public",
+        "to": "public"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icon.ico"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "icon": "assets/icon.icns",
+      "category": "public.app-category.games",
+      "minimumSystemVersion": "10.13.0"
+    },
+    "linux": {
+      "target": ["AppImage", "deb"],
+      "icon": "assets/icon.png",
+      "category": "Game"
+    }
+  },
+  "dependencies": {
+    "@capacitor/core": "^5.7.0",
+    "@capacitor/android": "^5.7.0",
+    "@capacitor/ios": "^5.7.0"
+  },
+  "devDependencies": {
+    "electron": "^32.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}
